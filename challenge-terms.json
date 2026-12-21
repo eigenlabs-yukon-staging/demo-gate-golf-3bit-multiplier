@@ -2,20 +2,20 @@
   "name": "Gate Golf: 3-bit Multiplier",
   "website": "https://yukon.org/gate-golf-3bit-multiplier",
   "partA": {
-    "executionLocation": null,
-    "publication": null,
-    "ipAndPromotion": null,
-    "dataInventory": null,
-    "coveredData": null,
-    "rewards": null,
-    "thirdParties": null,
-    "licensing": null
+    "executionLocation": true,
+    "publication": true,
+    "ipAndPromotion": true,
+    "dataInventory": true,
+    "coveredData": true,
+    "rewards": true,
+    "thirdParties": true,
+    "licensing": true
   },
   "requirements": "none",
   "openSourceComponents": [],
   "verifier": "none",
   "prizeAdministrator": "none",
   "promoters": [],
-  "yukonPoints": null,
+  "yukonPoints": false,
   "deviations": []
 }
