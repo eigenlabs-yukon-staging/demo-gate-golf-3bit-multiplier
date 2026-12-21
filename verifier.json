@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "id": "demo-gate-golf-3bit-multiplier",
+  "rules_path": "rules.md",
+  "review_standard": "demo-gate-golf-3bit-multiplier-review-v1",
+  "objectives": [
+    {
+      "name": "gate_count",
+      "direction": "-",
+      "unit": "gates",
+      "semantics": "Exactly the gates field of a passing gate_golf checker result for the submission-declared netlist: the number of gates in the netlist, each AND/OR/XOR/NAND/NOR/XNOR/NOT gate counting one, unused gates included. Lower is better. It does not claim optimality.",
+      "score_source": {
+        "check": "gate_golf",
+        "field": "gates"
+      },
+      "score_minimum": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "score_maximum": {
+        "numerator": "128",
+        "denominator": "1"
+      }
+    }
+  ],
+  "allow_unscored": false,
+  "policies": {
+    "scoring": {
+      "version": "gate-count-v1"
+    },
+    "validity": {
+      "version": "checked-netlist-v1"
+    }
+  },
+  "supported_policies": {
+    "scoring": [
+      {
+        "selector": {
+          "version": "gate-count-v1"
+        },
+        "instructions": "The score is the gate count the gate_golf checker derives for the declared netlist. Never recount, estimate or adjust it."
+      }
+    ],
+    "validity": [
+      {
+        "selector": {
+          "version": "checked-netlist-v1"
+        },
+        "instructions": "The gate_golf checker is authoritative for acyclicity, gate arity, allowed operations and correctness on all 64 input pairs. Accept only if the declared check passed and every declared claim agrees with the declared netlist and the checker's result. Reject claims of optimality or other properties that the submission does not establish."
+      }
+    ]
+  },
+  "provider": {
+    "model": "gpt-6-luna"
+  },
+  "limits": {
+    "max_followups": 0,
+    "total_seconds": 600,
+    "initial_seconds": 600,
+    "followup_seconds": 600,
+    "total_review_seconds": 2400,
+    "run_seconds": 120
+  },
+  "checkers": [
+    {
+      "id": "gate_golf",
+      "description": "Check that a netlist of AND/OR/XOR/NAND/NOR/XNOR/NOT gates over a0-a2 and b0-b2 is acyclic and that its outputs p0-p5 equal the 6-bit product a*b on all 64 input pairs; report the gate count.",
+      "source": "checkers/gate_golf.py",
+      "files": [
+        "checkers/gate_golf.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "gates": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16
+                },
+                "op": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 4,
+                  "enum": [
+                    "AND",
+                    "OR",
+                    "XOR",
+                    "NAND",
+                    "NOR",
+                    "XNOR",
+                    "NOT"
+                  ]
+                },
+                "in": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "op",
+                "in"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "outputs": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16
+              },
+              "p1": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16
+              },
+              "p2": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16
+              },
+              "p3": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16
+              },
+              "p4": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16
+              },
+              "p5": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16
+              }
+            },
+            "required": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "gates",
+          "outputs"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "gates": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 128
+          },
+          "rows_correct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "passed",
+          "gates",
+          "rows_correct",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "required_for_score": true
+    }
+  ]
+}

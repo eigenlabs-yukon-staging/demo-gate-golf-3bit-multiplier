@@ -1,0 +1,265 @@
+{
+ "version": 1,
+ "title": "Baseline: schoolbook array multiplier (30 gates)",
+ "claims": [
+  "The netlist declared as the gate_golf check input is an acyclic circuit of 30 two-input AND/XOR/OR gates over a0-a2 and b0-b2 whose outputs p0-p5 equal the 6-bit product a*b on all 64 input pairs. It is a schoolbook array multiplier: 9 AND partial products, 3 half adders and 3 full adders. No optimality is claimed."
+ ],
+ "experiments": [],
+ "checks": [
+  {
+   "check": "gate_golf",
+   "inputs": {
+    "gates": [
+     {
+      "id": "pp00",
+      "op": "AND",
+      "in": [
+       "a0",
+       "b0"
+      ]
+     },
+     {
+      "id": "pp01",
+      "op": "AND",
+      "in": [
+       "a0",
+       "b1"
+      ]
+     },
+     {
+      "id": "pp02",
+      "op": "AND",
+      "in": [
+       "a0",
+       "b2"
+      ]
+     },
+     {
+      "id": "pp10",
+      "op": "AND",
+      "in": [
+       "a1",
+       "b0"
+      ]
+     },
+     {
+      "id": "pp11",
+      "op": "AND",
+      "in": [
+       "a1",
+       "b1"
+      ]
+     },
+     {
+      "id": "pp12",
+      "op": "AND",
+      "in": [
+       "a1",
+       "b2"
+      ]
+     },
+     {
+      "id": "pp20",
+      "op": "AND",
+      "in": [
+       "a2",
+       "b0"
+      ]
+     },
+     {
+      "id": "pp21",
+      "op": "AND",
+      "in": [
+       "a2",
+       "b1"
+      ]
+     },
+     {
+      "id": "pp22",
+      "op": "AND",
+      "in": [
+       "a2",
+       "b2"
+      ]
+     },
+     {
+      "id": "h1s",
+      "op": "XOR",
+      "in": [
+       "pp10",
+       "pp01"
+      ]
+     },
+     {
+      "id": "h1c",
+      "op": "AND",
+      "in": [
+       "pp10",
+       "pp01"
+      ]
+     },
+     {
+      "id": "f2t",
+      "op": "XOR",
+      "in": [
+       "pp20",
+       "pp11"
+      ]
+     },
+     {
+      "id": "f2s",
+      "op": "XOR",
+      "in": [
+       "f2t",
+       "h1c"
+      ]
+     },
+     {
+      "id": "f2c1",
+      "op": "AND",
+      "in": [
+       "pp20",
+       "pp11"
+      ]
+     },
+     {
+      "id": "f2c2",
+      "op": "AND",
+      "in": [
+       "f2t",
+       "h1c"
+      ]
+     },
+     {
+      "id": "f2c",
+      "op": "OR",
+      "in": [
+       "f2c1",
+       "f2c2"
+      ]
+     },
+     {
+      "id": "h3s",
+      "op": "XOR",
+      "in": [
+       "pp21",
+       "f2c"
+      ]
+     },
+     {
+      "id": "h3c",
+      "op": "AND",
+      "in": [
+       "pp21",
+       "f2c"
+      ]
+     },
+     {
+      "id": "h4s",
+      "op": "XOR",
+      "in": [
+       "f2s",
+       "pp02"
+      ]
+     },
+     {
+      "id": "h4c",
+      "op": "AND",
+      "in": [
+       "f2s",
+       "pp02"
+      ]
+     },
+     {
+      "id": "f5t",
+      "op": "XOR",
+      "in": [
+       "h3s",
+       "pp12"
+      ]
+     },
+     {
+      "id": "f5s",
+      "op": "XOR",
+      "in": [
+       "f5t",
+       "h4c"
+      ]
+     },
+     {
+      "id": "f5c1",
+      "op": "AND",
+      "in": [
+       "h3s",
+       "pp12"
+      ]
+     },
+     {
+      "id": "f5c2",
+      "op": "AND",
+      "in": [
+       "f5t",
+       "h4c"
+      ]
+     },
+     {
+      "id": "f5c",
+      "op": "OR",
+      "in": [
+       "f5c1",
+       "f5c2"
+      ]
+     },
+     {
+      "id": "f6t",
+      "op": "XOR",
+      "in": [
+       "h3c",
+       "pp22"
+      ]
+     },
+     {
+      "id": "f6s",
+      "op": "XOR",
+      "in": [
+       "f6t",
+       "f5c"
+      ]
+     },
+     {
+      "id": "f6c1",
+      "op": "AND",
+      "in": [
+       "h3c",
+       "pp22"
+      ]
+     },
+     {
+      "id": "f6c2",
+      "op": "AND",
+      "in": [
+       "f6t",
+       "f5c"
+      ]
+     },
+     {
+      "id": "f6c",
+      "op": "OR",
+      "in": [
+       "f6c1",
+       "f6c2"
+      ]
+     }
+    ],
+    "outputs": {
+     "p0": "pp00",
+     "p1": "h1s",
+     "p2": "h4s",
+     "p3": "f5s",
+     "p4": "f6s",
+     "p5": "f6c"
+    }
+   }
+  }
+ ]
+}
