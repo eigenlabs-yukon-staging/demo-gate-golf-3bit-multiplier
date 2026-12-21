@@ -1,21 +1,36 @@
-# Schoolbook array multiplier (30 gates)
+# 25-gate 3-bit unsigned multiplier
 
-Partial products: `ppij = AND(ai, bj)` for i, j in 0..2 (9 gates). `p0 = pp00`.
+This netlist computes the 6-bit unsigned product `p0..p5` of two 3-bit unsigned
+numbers `a = a0 + 2*a1 + 4*a2` and `b = b0 + 2*b1 + 4*b2` using 25 two-input
+gates from the allowed basis (`7 AND`, `6 NAND`, `7 XOR`, `3 OR`, `1 NOR`,
+`1 XNOR`; no `NOT` gates). Gates `g0..g24` are listed in topological order, so
+the circuit is acyclic. No optimality is claimed.
 
-A half adder `HA(x, y)` is `s = XOR(x, y)`, `c = AND(x, y)` (2 gates). A full adder
-`FA(x, y, z)` is `t = XOR(x, y)`, `s = XOR(t, z)`, `c = OR(AND(x, y), AND(t, z))` (5 gates).
+## Structure
 
-First row adds `(pp10, pp20)` to `(pp01, pp11, pp21)`:
+1. **Mixed-polarity partial products (9 gates):**
+   - Positive polarity: `g20 = AND(b0, a0)` (`p0`), `g4 = AND(a1, b1)`,
+     `g7 = AND(b2, a0)`, `g0 = AND(a2, b1)`, `g6 = AND(a2, b2)`.
+   - Inverted polarity: `g8 = NAND(a0, b1)`, `g2 = NAND(b0, a1)`,
+     `g3 = NAND(b0, a2)`, `g1 = NAND(a1, b2)`.
 
-- column 1: `HA(pp10, pp01)` gives `p1` and carry `c1`
-- column 2: `FA(pp20, pp11, c1)` gives `s2`, `c2`
-- column 3: `HA(pp21, c2)` gives `s3`, `c3`
+2. **Column 1 (`p1` and carry `c1`, 2 gates):**
+   - `g9 = XOR(g8, g2) = (a0 & b1) ^ (a1 & b0)` gives `p1`.
+   - `g10 = NOR(g2, g8) = (a1 & b0) & (a0 & b1)` recovers the column-1 carry
+     `c1` directly from the inverted partial products.
 
-Second row adds `(s2, s3, c3)` to `(pp02, pp12, pp22)`:
+3. **Column 2 (`p2`, 3 gates):**
+   - `g5 = XOR(g3, g4) = ~((a2 & b0) ^ (a1 & b1))`
+   - `g11 = XOR(g7, g10) = (a0 & b2) ^ c1`
+   - `g12 = XNOR(g5, g11) = (a2 & b0) ^ (a1 & b1) ^ (a0 & b2) ^ c1` gives `p2`.
 
-- column 2: `HA(s2, pp02)` gives `p2`, `d2`
-- column 3: `FA(s3, pp12, d2)` gives `p3`, `d3`
-- column 4: `FA(c3, pp22, d3)` gives `p4` and `p5`
+4. **Columns 3 to 5 (`p3`, `p4`, `p5`, 11 gates):**
+   - Using the inverted partial products `g1`, `g2` and column-2 signals `g5`,
+     `g10`, `g12`, gates `g13..g17` compress the column-2 carries together with
+     `a2 & b1` and `a1 & b2` to produce `p3 = g17`.
+   - Gates `g18`, `g19`, `g21`, `g22` form the remaining carry signals feeding
+     bit 4, and `g23 = XOR(g6, g21)` and `g24 = AND(g6, g22)` produce `p4` and
+     `p5`, exploiting the fact that `p5 = 1` requires `g6 = a2 & b2 = 1`.
 
-Total: 9 + 3 × 2 + 3 × 5 = 30 gates. Gate ids in the netlist follow this text
-(`h1s`, `h1c`, `f2t`, `f2s`, `f2c1`, `f2c2`, `f2c`, ...).
+Exhaustive verification over all 64 input pairs `(a, b) in {0..7}^2` is
+performed by the `gate_golf` checker.
