@@ -1,8 +1,8 @@
 {
  "version": 1,
- "title": "Baseline: schoolbook array multiplier (30 gates)",
+ "title": "23-gate 3-bit unsigned multiplier",
  "claims": [
-  "The netlist declared as the gate_golf check input is an acyclic circuit of 30 two-input AND/XOR/OR gates over a0-a2 and b0-b2 whose outputs p0-p5 equal the 6-bit product a*b on all 64 input pairs. It is a schoolbook array multiplier: 9 AND partial products, 3 half adders and 3 full adders. No optimality is claimed."
+  "The netlist declared as the gate_golf check input is an acyclic circuit of 23 two-input gates (8 AND, 4 NAND, 5 XNOR, 3 XOR, 2 NOR, and 1 OR) over inputs a0-a2 and b0-b2 whose outputs p0-p5 equal the 6-bit unsigned product a*b on all 64 input pairs. No optimality is claimed."
  ],
  "experiments": [],
  "checks": [
@@ -11,31 +11,7 @@
    "inputs": {
     "gates": [
      {
-      "id": "pp00",
-      "op": "AND",
-      "in": [
-       "a0",
-       "b0"
-      ]
-     },
-     {
-      "id": "pp01",
-      "op": "AND",
-      "in": [
-       "a0",
-       "b1"
-      ]
-     },
-     {
-      "id": "pp02",
-      "op": "AND",
-      "in": [
-       "a0",
-       "b2"
-      ]
-     },
-     {
-      "id": "pp10",
+      "id": "g0",
       "op": "AND",
       "in": [
        "a1",
@@ -43,39 +19,103 @@
       ]
      },
      {
-      "id": "pp11",
+      "id": "g1",
       "op": "AND",
       "in": [
-       "a1",
-       "b1"
-      ]
-     },
-     {
-      "id": "pp12",
-      "op": "AND",
-      "in": [
-       "a1",
-       "b2"
-      ]
-     },
-     {
-      "id": "pp20",
-      "op": "AND",
-      "in": [
-       "a2",
+       "a0",
        "b0"
       ]
      },
      {
-      "id": "pp21",
+      "id": "g2",
       "op": "AND",
       "in": [
-       "a2",
+       "b0",
+       "a2"
+      ]
+     },
+     {
+      "id": "g3",
+      "op": "AND",
+      "in": [
+       "b1",
+       "a2"
+      ]
+     },
+     {
+      "id": "g4",
+      "op": "NAND",
+      "in": [
+       "a1",
        "b1"
       ]
      },
      {
-      "id": "pp22",
+      "id": "g5",
+      "op": "AND",
+      "in": [
+       "b2",
+       "a1"
+      ]
+     },
+     {
+      "id": "g6",
+      "op": "OR",
+      "in": [
+       "g4",
+       "g1"
+      ]
+     },
+     {
+      "id": "g7",
+      "op": "NAND",
+      "in": [
+       "b2",
+       "a0"
+      ]
+     },
+     {
+      "id": "g8",
+      "op": "XNOR",
+      "in": [
+       "g7",
+       "g6"
+      ]
+     },
+     {
+      "id": "g9",
+      "op": "XNOR",
+      "in": [
+       "g3",
+       "g5"
+      ]
+     },
+     {
+      "id": "g10",
+      "op": "XNOR",
+      "in": [
+       "g2",
+       "g7"
+      ]
+     },
+     {
+      "id": "g11",
+      "op": "NOR",
+      "in": [
+       "g8",
+       "g10"
+      ]
+     },
+     {
+      "id": "g12",
+      "op": "NAND",
+      "in": [
+       "b1",
+       "a0"
+      ]
+     },
+     {
+      "id": "g13",
       "op": "AND",
       "in": [
        "a2",
@@ -83,181 +123,85 @@
       ]
      },
      {
-      "id": "h1s",
-      "op": "XOR",
-      "in": [
-       "pp10",
-       "pp01"
-      ]
-     },
-     {
-      "id": "h1c",
+      "id": "g14",
       "op": "AND",
       "in": [
-       "pp10",
-       "pp01"
+       "g13",
+       "g6"
       ]
      },
      {
-      "id": "f2t",
+      "id": "g15",
       "op": "XOR",
       "in": [
-       "pp20",
-       "pp11"
+       "g11",
+       "g4"
       ]
      },
      {
-      "id": "f2s",
+      "id": "g16",
+      "op": "XNOR",
+      "in": [
+       "g2",
+       "g8"
+      ]
+     },
+     {
+      "id": "g17",
+      "op": "NOR",
+      "in": [
+       "g9",
+       "g15"
+      ]
+     },
+     {
+      "id": "g18",
       "op": "XOR",
       "in": [
-       "f2t",
-       "h1c"
+       "g9",
+       "g15"
       ]
      },
      {
-      "id": "f2c1",
-      "op": "AND",
-      "in": [
-       "pp20",
-       "pp11"
-      ]
-     },
-     {
-      "id": "f2c2",
-      "op": "AND",
-      "in": [
-       "f2t",
-       "h1c"
-      ]
-     },
-     {
-      "id": "f2c",
-      "op": "OR",
-      "in": [
-       "f2c1",
-       "f2c2"
-      ]
-     },
-     {
-      "id": "h3s",
+      "id": "g19",
       "op": "XOR",
       "in": [
-       "pp21",
-       "f2c"
+       "g14",
+       "g17"
       ]
      },
      {
-      "id": "h3c",
+      "id": "g20",
+      "op": "NAND",
+      "in": [
+       "g19",
+       "g4"
+      ]
+     },
+     {
+      "id": "g21",
+      "op": "XNOR",
+      "in": [
+       "g0",
+       "g12"
+      ]
+     },
+     {
+      "id": "g22",
       "op": "AND",
       "in": [
-       "pp21",
-       "f2c"
-      ]
-     },
-     {
-      "id": "h4s",
-      "op": "XOR",
-      "in": [
-       "f2s",
-       "pp02"
-      ]
-     },
-     {
-      "id": "h4c",
-      "op": "AND",
-      "in": [
-       "f2s",
-       "pp02"
-      ]
-     },
-     {
-      "id": "f5t",
-      "op": "XOR",
-      "in": [
-       "h3s",
-       "pp12"
-      ]
-     },
-     {
-      "id": "f5s",
-      "op": "XOR",
-      "in": [
-       "f5t",
-       "h4c"
-      ]
-     },
-     {
-      "id": "f5c1",
-      "op": "AND",
-      "in": [
-       "h3s",
-       "pp12"
-      ]
-     },
-     {
-      "id": "f5c2",
-      "op": "AND",
-      "in": [
-       "f5t",
-       "h4c"
-      ]
-     },
-     {
-      "id": "f5c",
-      "op": "OR",
-      "in": [
-       "f5c1",
-       "f5c2"
-      ]
-     },
-     {
-      "id": "f6t",
-      "op": "XOR",
-      "in": [
-       "h3c",
-       "pp22"
-      ]
-     },
-     {
-      "id": "f6s",
-      "op": "XOR",
-      "in": [
-       "f6t",
-       "f5c"
-      ]
-     },
-     {
-      "id": "f6c1",
-      "op": "AND",
-      "in": [
-       "h3c",
-       "pp22"
-      ]
-     },
-     {
-      "id": "f6c2",
-      "op": "AND",
-      "in": [
-       "f6t",
-       "f5c"
-      ]
-     },
-     {
-      "id": "f6c",
-      "op": "OR",
-      "in": [
-       "f6c1",
-       "f6c2"
+       "g20",
+       "g13"
       ]
      }
     ],
     "outputs": {
-     "p0": "pp00",
-     "p1": "h1s",
-     "p2": "h4s",
-     "p3": "f5s",
-     "p4": "f6s",
-     "p5": "f6c"
+     "p0": "g1",
+     "p1": "g21",
+     "p2": "g16",
+     "p3": "g18",
+     "p4": "g19",
+     "p5": "g22"
     }
    }
   }
